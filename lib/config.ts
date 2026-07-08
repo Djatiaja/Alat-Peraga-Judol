@@ -13,13 +13,13 @@ export interface PeragaConfig {
     wrScene3: number;
     wrDecay: number;
     wrFloor: number;
+    wrBoost: number;
   };
   ads: string[];
   narration: {
     scene2: string[];
     scene3: string[];
     scene4: string[];
-    scene5: string[];
   };
   facts: string[];
   helpline: {
@@ -33,7 +33,8 @@ export const defaultConfig: PeragaConfig = {
   promo: {
     title: "🎉 SELAMAT DATANG! 🎉",
     bonus: "BONUS 100%",
-    description: "Deposit pertama Anda kami gandakan! Main sekarang dan menangkan JACKPOT RATUSAN JUTA!",
+    description:
+      "Deposit pertama Anda kami gandakan! Main sekarang dan menangkan JACKPOT RATUSAN JUTA!",
     countdownSeconds: 300,
   },
   slot: {
@@ -44,9 +45,10 @@ export const defaultConfig: PeragaConfig = {
     wrScene3: 40,
     wrDecay: 8,
     wrFloor: 3,
+    wrBoost: 5,
   },
   ads: [
-    "💰 \"Saya WD 50 juta modal cuma 100 ribu!\" - Budi, Jakarta",
+    '💰 "Saya WD 50 juta modal cuma 100 ribu!" - Budi, Jakarta',
     "🔥 Jackpot terus! Ga perlu kerja lagi!",
     "⭐ Rating 4.9 dari 100rb+ pemain!",
     "🎰 Mesin gacor hari ini! RTP 98%!",
@@ -58,23 +60,20 @@ export const defaultConfig: PeragaConfig = {
       "Anda menang terus! Uang mengalir deras!",
       "Tapi tunggu... sistem sedang mengamati Anda...",
       "Sekarang win rate Anda mulai turun...",
-      "Terus bermain? Atau sudah waktunya sadar?",
-    ],
-    scene3: [
       "Anda sudah terpancing. Sekarang ilusi berlanjut...",
       "Kadang menang, kadang kalah. Tapi kalah LEBIH BANYAK.",
       "Anda deposit lagi... dan lagi... dan lagi...",
-      "Setiap kali kalah, Anda yakin \"pasti menang lagi\"",
+      'Setiap kali kalah, Anda yakin "pasti menang lagi"',
       "Inilah yang disebut: THE GAMBLER'S FALLACY",
     ],
-    scene4: [
+    scene3: [
       "Sekarang saya tunjukkan APA YANG SEBENARNYA TERJADI.",
       "Lihat kode di sana? Itulah cara mereka MENGATUR semuanya.",
       "Win rate awal: 70% (untuk menarik Anda)",
       "Win rate sekarang: 3% (Anda sudah ketagihan)",
       "Anda TIDAK PERNAH punya peluang menang.",
     ],
-    scene5: [
+    scene4: [
       "Ini bukan tentang menang atau kalah...",
       "Ini tentang SELURUH hidup Anda yang hancur.",
       "Uang tabungan: HABIS",

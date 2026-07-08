@@ -36,7 +36,9 @@ body {
   font-size: 2rem;
   overflow: hidden;
   position: relative;
-  box-shadow: inset 0 2px 10px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .slot-reel::before,
@@ -65,15 +67,28 @@ body {
 }
 
 @keyframes slotSpin {
-  0% { transform: translateY(-2px); }
-  50% { transform: translateY(2px); }
-  100% { transform: translateY(-2px); }
+  0% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(-2px);
+  }
 }
 
 /* Win animation */
 @keyframes winFlash {
-  0%, 100% { box-shadow: 0 0 5px #ffd700; }
-  50% { box-shadow: 0 0 30px #ffd700, 0 0 60px #ffd700; }
+  0%,
+  100% {
+    box-shadow: 0 0 5px #ffd700;
+  }
+  50% {
+    box-shadow:
+      0 0 30px #ffd700,
+      0 0 60px #ffd700;
+  }
 }
 
 .slot-reel.won {
@@ -81,10 +96,29 @@ body {
   border-color: #ffd700;
 }
 
+/* Reveal animation for sequential reel landing */
+.slot-reel.revealed {
+  animation: reelLand 0.3s ease-out;
+}
+
+@keyframes reelLand {
+  0% {
+    transform: scale(1.15) translateY(-4px);
+    opacity: 0.6;
+  }
+  60% {
+    transform: scale(0.95) translateY(2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
 /* Particle background */
 .particles {
   position: fixed;
- inset: 0;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
@@ -100,10 +134,20 @@ body {
 }
 
 @keyframes float {
-  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(720deg);
+    opacity: 0;
+  }
 }
 
 /* Scene transitions */
@@ -124,8 +168,15 @@ body {
 
 /* Pulse animation for buttons */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 5px rgba(255, 45, 85, 0.5); }
-  50% { box-shadow: 0 0 20px rgba(255, 45, 85, 0.8), 0 0 40px rgba(255, 45, 85, 0.4); }
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(255, 45, 85, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(255, 45, 85, 0.8),
+      0 0 40px rgba(255, 45, 85, 0.4);
+  }
 }
 
 .pulse-glow {
@@ -134,8 +185,13 @@ body {
 
 /* Countdown timer */
 @keyframes countdownPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
 }
 
 .countdown-pulse {
@@ -156,21 +212,31 @@ body {
   border: 1px solid #30363d;
   border-radius: 8px;
   padding: 16px;
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
   font-size: 0.85rem;
   line-height: 1.6;
   overflow-x: auto;
   color: #c9d1d9;
 }
 
-.code-comment { color: #8b949e; }
-.code-keyword { color: #ff7b72; }
-.code-string { color: #a5d6ff; }
-.code-number { color: #79c0ff; }
+.code-comment {
+  color: #8b949e;
+}
+.code-keyword {
+  color: #ff7b72;
+}
+.code-string {
+  color: #a5d6ff;
+}
+.code-number {
+  color: #79c0ff;
+}
 
 /* Spiral visualization */
 .spiral-bar {
-  transition: height 0.5s ease-out, background-color 0.3s;
+  transition:
+    height 0.5s ease-out,
+    background-color 0.3s;
 }
 
 /* T&C marquee */
@@ -185,8 +251,12 @@ body {
 }
 
 @keyframes marquee {
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 /* Responsive slot reels */
@@ -195,5 +265,90 @@ body {
     width: 56px;
     height: 64px;
     font-size: 1.6rem;
+  }
+}
+
+/* Player indicator toggle button */
+.indicator-toggle {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1a1a2e;
+  border: 2px solid #2a2a3e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.indicator-toggle:hover {
+  border-color: #ff2d55;
+  box-shadow: 0 0 16px rgba(255, 45, 85, 0.3);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Player indicator panel */
+.indicator-panel {
+  position: fixed;
+  right: 80px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+  width: 220px;
+  background: rgba(15, 15, 26, 0.95);
+  border: 1px solid #2a2a3e;
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: indicatorSlideIn 0.3s ease-out;
+}
+
+@keyframes indicatorSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.indicator-bar {
+  width: 100%;
+  height: 8px;
+  background: #1a1a2e;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.indicator-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition:
+    width 0.8s ease-out,
+    background-color 0.5s;
+}
+
+@media (max-width: 768px) {
+  .indicator-toggle {
+    right: 8px;
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+  .indicator-panel {
+    right: 8px;
+    width: 180px;
+    padding: 12px;
   }
 }
