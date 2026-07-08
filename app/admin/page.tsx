@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { loadConfig, saveConfig, resetConfig, defaultConfig, type PeragaConfig } from '@/lib/config';
+import Link from 'next/link';
 
 type Tab = 'promo' | 'slot' | 'ads' | 'narration' | 'facts' | 'helpline';
 
@@ -53,7 +54,7 @@ export default function AdminPage() {
           </div>
           <div className="flex gap-2">
             <button onClick={handleReset} className="text-sm text-gray-500 hover:text-gray-300 border border-[#2a2a3e] rounded-lg px-3 py-1.5 transition">🔄 Reset</button>
-            <a href="/" className="text-sm text-gray-500 hover:text-gray-300 border border-[#2a2a3e] rounded-lg px-3 py-1.5 transition">← Demo</a>
+            <Link href={"/"} className="text-sm text-gray-500 hover:text-gray-300 border border-[#2a2a3e] rounded-lg px-3 py-1.5 transition">← Demo</Link>
           </div>
         </div>
       </header>
